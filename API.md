@@ -41,7 +41,7 @@ Response
 > LoginResponse example data
 > ```json
 > {
->   "bearer_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSJ9.eyJleHAiOjE2Njc3NTc3MjEsImlhdCI6MTY2Nzc1NDEyMSwic3ViIjoiNjM2N2JmYzBmZThlMGFkZjY4NmQ0MjMwIn0.AAk3vy0s_aLvUYYIA6vU5VIze742oIlnaida2RFY4a7SdH8726Eaa83Qp7NQ6PntlaR0LHL07lA2Qn31l5QFBA",
+>   "jwt": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSJ9.eyJleHAiOjE2Njc3NTc3MjEsImlhdCI6MTY2Nzc1NDEyMSwic3ViIjoiNjM2N2JmYzBmZThlMGFkZjY4NmQ0MjMwIn0.AAk3vy0s_aLvUYYIA6vU5VIze742oIlnaida2RFY4a7SdH8726Eaa83Qp7NQ6PntlaR0LHL07lA2Qn31l5QFBA",
 >   "claims": {
 >     "exp": 1667757721,
 >     "iat": 1667754121,
@@ -51,3 +51,23 @@ Response
 > ```
 
 ## API with authentication
+
+Authentication is dependent on a Bearer token (the JWT) sent as an Authorization header.
+
+#### GET /v1/user/test
+
+Response
+```
+'result'   => 'TestResponse || null',
+'status'   => 'boolean',
+'error'    => 'string'
+```
+
+> TestResponse example data
+> ```json
+> {
+>   "session_info": LoginResponse,
+>   "email": "foo@bert.com"
+> }
+> ```
+
