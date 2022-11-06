@@ -71,3 +71,11 @@ Response
 > }
 > ```
 
+#### POST /v1/user/logout
+
+Response
+```
+'status'   => 'boolean',
+'error'    => 'string'
+```
+
