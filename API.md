@@ -85,7 +85,7 @@ Response
 
 Creates a new directory within the directory with the `parent_id`.
 
-Set `parent_id` to an empty string or null if it should be a root directory.
+Set `parent_id` to the root dir id, an empty string or null if it should be a root directory.
 
 Request
 ```
