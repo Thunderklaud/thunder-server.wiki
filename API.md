@@ -124,3 +124,31 @@ Response
 'error'    => 'string'
 ```
 
+#### GET /v1/data/directory
+
+Request
+```
+'id'       => 'string || null',
+```
+
+Response
+```
+'result'   => 'DirectoryGetResponse || null',
+'status'   => 'boolean',
+'error'    => 'string'
+```
+
+> DirectoryGetResponse example data
+> ```json
+> {
+>   "dirs": [
+>     {
+>        "id": {
+>            "$oid": "636e7c5ff0feb145084ab214"
+>        },
+>        "name": "Documents"
+>     }
+>   ]
+> }
+> ```
+
