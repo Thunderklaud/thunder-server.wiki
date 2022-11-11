@@ -79,3 +79,48 @@ Response
 'error'    => 'string'
 ```
 
+### directory
+
+#### POST /v1/data/directory
+
+Creates a new directory within the directory with the `parent_id`.
+
+Set `parent_id` to an empty string or null if it should be a root directory.
+
+Request
+```
+'name'        => 'required|string',
+'parent_id'   => 'required|string || null',
+```
+
+Response
+```
+'result'   => '{insertedId.$oid} || null',
+'status'   => 'boolean',
+'error'    => 'string'
+```
+
+#### PATCH /v1/data/directory
+
+Endpoint to edit a directory with the given `id`.
+
+Rename the directory by adding the optional `name` field to the request body.
+
+Move the directory into a parent directory by adding the optional `parent_id` field to the request body.
+
+Set `parent_id` to an empty string if it should be moved to the root directory.
+
+Request
+```
+'id'          => 'required|string',
+'name'        => 'required|string || null',
+'parent_id'   => 'required|string || null',
+```
+
+Response
+```
+'result'   => 'null',
+'status'   => 'boolean',
+'error'    => 'string'
+```
+
