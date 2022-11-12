@@ -83,14 +83,14 @@ Response
 
 #### POST /v1/data/directory
 
-Creates a new directory within the directory with the `parent_id`.
+Creates a new directory within the directory with the `parent_id`. By default it is the root directory.
 
-Set `parent_id` to the root dir id, an empty string or null if it should be a root directory.
+You can set a custom parent directory by setting `parent_id`.
 
 Request
 ```
 'name'        => 'required|string',
-'parent_id'   => 'required|string || null',
+'parent_id'   => 'string || null',
 ```
 
 Response
@@ -113,8 +113,8 @@ Set `parent_id` to an empty string if it should be moved to the root directory.
 Request
 ```
 'id'          => 'required|string',
-'name'        => 'required|string || null',
-'parent_id'   => 'required|string || null',
+'name'        => 'string || null',
+'parent_id'   => 'string || null',
 ```
 
 Response
