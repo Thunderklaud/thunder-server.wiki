@@ -1,6 +1,11 @@
 $$\textcolor{red}{\text{API v1 is still in the construction phase - everything could change!}}$$
 
-Request and response data are **always JSON formatted!**
+Request body data should be **always JSON formatted!**
+
+Responses with HTTP 200 are empty or JSON.
+
+Error responses should contain the error message as text body.
+
 
 ## API without authentication
 
@@ -16,11 +21,13 @@ Request
 'pw_hash'     => 'required|string',
 ```
 
-Response
-```
-'result'   => '{insertedId.$oid} || null',
-'status'   => 'boolean',
-'error'    => 'string'
+Example response 200
+```json
+{
+  "insertedId": {
+    "$oid": "......"
+  }
+}
 ```
 
 #### POST /v1/user/login
@@ -31,24 +38,12 @@ Request
 'pw_hash'   => 'required|string'
 ```
 
-Response
+Example response 200
+```json
+{
+  "jwt": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJleHAiOjE2Njg3NzkzNjMsImlhdCI6MTY2ODc3NTc2Mywic3ViIjoiNjM3NzdkYjJkZDRhNGU2MjQ5NDA5ODFjIiwidGh1bmRlcl9yb290X2Rpcl9pZCI6eyIkb2lkIjoiNjM3NzdkYjJkZDRhNGU2MjQ5NDA5ODFmIn19.OcN82xTHF109FgmDA-DIIbIy5uIJkGZ85yGFWiB_TtEQtL8vfJy_IbMAATMd4YjkcyWGf7B-k0GqrM61z1Cf7A"
+}
 ```
-'result'   => 'LoginResponse || null',
-'status'   => 'boolean',
-'error'    => 'string'
-```
-
-> LoginResponse example data
-> ```json
-> {
->   "jwt": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFZERTQSJ9.eyJleHAiOjE2Njc3NTc3MjEsImlhdCI6MTY2Nzc1NDEyMSwic3ViIjoiNjM2N2JmYzBmZThlMGFkZjY4NmQ0MjMwIn0.AAk3vy0s_aLvUYYIA6vU5VIze742oIlnaida2RFY4a7SdH8726Eaa83Qp7NQ6PntlaR0LHL07lA2Qn31l5QFBA",
->   "claims": {
->     "exp": 1667757721,
->     "iat": 1667754121,
->     "sub": "6367bfc0fe8e0adf686d4230"
->   }
-> }
-> ```
 
 ## API with authentication
 
@@ -56,27 +51,22 @@ Authentication is dependent on a Bearer token (the JWT) sent as an Authorization
 
 #### GET /v1/user/test
 
-Response
-```
-'result'   => 'TestResponse || null',
-'status'   => 'boolean',
-'error'    => 'string'
+Example response 200
+```json
+{
+  "session_info": {"jwt": "...", "claims": {}},
+  "email": "foo@bert.com"
+}
 ```
 
-> TestResponse example data
-> ```json
-> {
->   "session_info": LoginResponse,
->   "email": "foo@bert.com"
-> }
-> ```
 
-#### POST /v1/user/logout
+#### POST /v1/user/logout (old)
 
-Response
-```
-'status'   => 'boolean',
-'error'    => 'string'
+Example response 200
+```json
+{
+  "status": true
+}
 ```
 
 ### directory
@@ -93,11 +83,13 @@ Request
 'parent_id'   => 'string || null',
 ```
 
-Response
-```
-'result'   => '{insertedId.$oid} || null',
-'status'   => 'boolean',
-'error'    => 'string'
+Example response 200
+```json
+{
+  "insertedId": {
+    "$oid": "......"
+  }
+}
 ```
 
 #### PATCH /v1/data/directory
@@ -117,11 +109,8 @@ Request
 'parent_id'   => 'string || null',
 ```
 
-Response
+Response 200 (empty)
 ```
-'result'   => 'null',
-'status'   => 'boolean',
-'error'    => 'string'
 ```
 
 #### GET /v1/data/directory
@@ -131,24 +120,19 @@ Request
 'id'       => 'string || null',
 ```
 
-Response
-```
-'result'   => 'DirectoryGetResponse || null',
-'status'   => 'boolean',
-'error'    => 'string'
+Example response 200
+```json
+{
+  "dirs": [
+    {
+       "id": {
+           "$oid": "636e7c5ff0feb145084ab214"
+       },
+       "name": "Documents"
+    }
+  ]
+}
 ```
 
-> DirectoryGetResponse example data
-> ```json
-> {
->   "dirs": [
->     {
->        "id": {
->            "$oid": "636e7c5ff0feb145084ab214"
->        },
->        "name": "Documents"
->     }
->   ]
-> }
-> ```
+
 
