@@ -134,5 +134,66 @@ Example response 200
 }
 ```
 
+### file
 
+#### PUT /v1/data/file
+
+Takes a PUT request with `multipart/form-data` content type and puts the files into a defined directory.
+Set the destination directory with the query parameter `directory` and provide the directory oid as string.
+
+Request body
+```
+'file'        => 'required|File',
+'file'        => 'optional|File',
+'file'        => 'optional|File',
+...
+```
+
+Example response 200
+```json
+[
+  {
+    "parent_id": {
+      "$oid": "63777db2dd4a4e624940981f"
+    },
+    "user_id": {
+      "$oid": "63777db2dd4a4e624940981c"
+    },
+    "uuid": "dcbc8524-0e0a-4cda-8a96-ca6ed88e07f7",
+    "hash": "",
+    "mime": "text/plain",
+    "name": "example.txt",
+    "finished": true,
+    "creation_date": {
+      "$date": {
+        "$numberLong": "1669836949505"
+      }
+    }
+  }
+]
+```
+
+#### DELETE /v1/data/file
+
+Set the directory oid as `directory` and file uuid as `uuid` request query param to delete the file.
+
+Request query parameters
+```
+'uuid'       => 'string',
+'directory'  => 'string',
+```
+
+Response 200 (empty)
+```
+```
+
+#### GET /v1/data/download/file
+
+Set the directory oid as `directory` and file uuid as `uuid` request query param to get a direct file download stream.
+
+Request query parameters
+```
+'uuid'       => 'string',
+'directory'  => 'string',
+```
 
