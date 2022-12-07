@@ -2,8 +2,6 @@ $$\textcolor{red}{\text{API v1 is still in the construction phase - everything c
 
 Request body data should be **always JSON formatted!**
 
-Responses with HTTP 200 are empty or JSON.
-
 Error responses should contain the error message as text body.
 
 
@@ -115,7 +113,7 @@ Response 200 (empty)
 
 #### GET /v1/data/directory
 
-Request
+Request query parameters
 ```
 'id'       => 'string || null',
 ```
@@ -129,7 +127,30 @@ Example response 200
            "$oid": "636e7c5ff0feb145084ab214"
        },
        "name": "Documents"
-    }
+    },
+  ],
+  "files": [
+    {
+      "_id": {
+        "$oid": "63910b7489ff8c0c010d4636"
+      },
+      "parent_id": {
+        "$oid": "6391071189ff8c0c010d4601"
+      },
+      "user_id": {
+        "$oid": "639106bc89ff8c0c010d45f0"
+      },
+      "uuid": "105d84f1-9b06-4230-88c2-2c07f6d2798e",
+      "hash": "",
+      "mime": "text/plain",
+      "name": "example.txt",
+      "finished": true,
+      "creation_date": {
+        "$date": {
+          "$numberLong": "1670450036528"
+        }
+      }
+    },
   ]
 }
 ```
@@ -153,34 +174,55 @@ Example response 200
 ```json
 [
   {
+    "_id": {
+      "$oid": "63910b7489ff8c0c010d4636"
+    },
     "parent_id": {
-      "$oid": "63777db2dd4a4e624940981f"
+      "$oid": "6391071189ff8c0c010d4601"
     },
     "user_id": {
-      "$oid": "63777db2dd4a4e624940981c"
+      "$oid": "639106bc89ff8c0c010d45f0"
     },
-    "uuid": "dcbc8524-0e0a-4cda-8a96-ca6ed88e07f7",
+    "uuid": "105d84f1-9b06-4230-88c2-2c07f6d2798e",
     "hash": "",
     "mime": "text/plain",
     "name": "example.txt",
     "finished": true,
     "creation_date": {
       "$date": {
-        "$numberLong": "1669836949505"
+        "$numberLong": "1670450036528"
       }
     }
-  }
+  },
 ]
+```
+
+#### PATCH /v1/data/file
+
+Endpoint to edit a file with the given `uuid`.
+
+Rename the file by adding the optional `new_name` field to the request body.
+
+Move the file into an other directory by adding the optional `new_directory` field containing the `parent_id` to the request body.
+
+Request
+```
+'uuid'           => 'required|string',
+'new_name        => 'string || null',
+'new_directory'  => 'string || null',
+```
+
+Response 200 (empty)
+```
 ```
 
 #### DELETE /v1/data/file
 
-Set the directory oid as `directory` and file uuid as `uuid` request query param to delete the file.
+Set the file uuid as `uuid` request query param to delete the file.
 
 Request query parameters
 ```
 'uuid'       => 'string',
-'directory'  => 'string',
 ```
 
 Response 200 (empty)
@@ -189,11 +231,11 @@ Response 200 (empty)
 
 #### GET /v1/data/download/file
 
-Set the directory oid as `directory` and file uuid as `uuid` request query param to get a direct file download stream.
+Set the file uuid as `uuid` request query param to get a direct file download stream.
 
 Request query parameters
 ```
 'uuid'       => 'string',
-'directory'  => 'string',
 ```
 
+Response 200 (file stream)
