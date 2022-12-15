@@ -45,6 +45,8 @@ Example response 200
 
 ## API with authentication
 
+### user
+
 Authentication is dependent on a Bearer token (the JWT) sent as an Authorization header.
 
 #### GET /v1/user/test
@@ -58,13 +60,51 @@ Example response 200
 ```
 
 
-#### POST /v1/user/logout (old)
+#### POST /v1/user/logout
 
 Example response 200
 ```json
 {
   "status": true
 }
+```
+
+#### GET /v1/user/syncstate
+
+Set the timestamp (with milliseconds, e.g. 1670746365638) as `since` request query param to get the latest syncstate since (including) the date of the timestamp.
+
+Read more about how to use the [SyncState Feature](../SyncState).
+
+Request query parameters
+```
+'since'       => 'number',
+```
+
+Example response 200
+```json
+[
+  {
+    "_id": {
+      "$oid": "6395912999dc660931771add"
+    },
+    "user_id": {
+      "$oid": "6395839b85ae29ff94af4129"
+    },
+    "corresponding_id": {
+      "$oid": "639590fd99dc660931771ad0"
+    },
+    "corresponding_parent_id": {
+      "$oid": "6395839b85ae29ff94af412e"
+    },
+    "type": "Directory",
+    "action": "rename",
+    "creation_date": {
+      "$date": {
+        "$numberLong": "1670746409040"
+      }
+    }
+  },
+]
 ```
 
 ### directory
@@ -105,6 +145,19 @@ Request
 'id'          => 'required|string',
 'name'        => 'string || null',
 'parent_id'   => 'string || null',
+```
+
+Response 200 (empty)
+```
+```
+
+#### DELETE /v1/data/directory
+
+Set the directory id as `id` request query param to delete the directory and all items in it.
+
+Request query parameters
+```
+'id'       => 'string',
 ```
 
 Response 200 (empty)
