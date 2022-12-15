@@ -73,7 +73,7 @@ Example response 200
 
 Set the timestamp (with milliseconds, e.g. 1670746365638) as `since` request query param to get the latest syncstate since (including) the date of the timestamp.
 
-Read more about how to use the [SyncState Feature](../SyncState).
+Read more about how to use the [SyncState Feature](SyncState).
 
 Request query parameters
 ```
