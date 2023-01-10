@@ -1,6 +1,6 @@
 $$\textcolor{red}{\text{API v1 is still in the construction phase - everything could change!}}$$
 
-Request body data should be **always JSON formatted!**
+Request body data should be **always empty, JSON formatted or a file stream!**
 
 Error responses should contain the error message as text body.
 
@@ -107,6 +107,37 @@ Example response 200
 ]
 ```
 
+#### GET /v1/user/shares
+
+Get information about all shares for the current user.
+
+Example response 200
+```json
+[
+  {
+    "_id": {
+      "$oid": "63bc6674c031c4c7f03ba2a5"
+    },
+    "user_id": {
+      "$oid": "63bc65afc031c4c7f03ba279"
+    },
+    "corresponding_id": {
+      "$oid": "63bc6605c031c4c7f03ba29a"
+    },
+    "type": "File",
+    "label": "share pixel to team",
+    "max_dl_count": 20,
+    "current_dl_count": 2,
+    "valid_until": null,
+    "creation_date": {
+      "$date": {
+        "$numberLong": "1673291380308"
+      }
+    }
+  }
+]
+```
+
 ### directory
 
 #### POST /v1/data/directory
@@ -180,6 +211,9 @@ Example response 200
            "$oid": "636e7c5ff0feb145084ab214"
        },
        "name": "Documents"
+       "child_dir_count": 1,
+       "child_file_count": 2,
+       "creation_date_ts": 1673292253160
     },
   ],
   "files": [
@@ -292,3 +326,123 @@ Request query parameters
 ```
 
 Response 200 (file stream)
+
+### share
+
+#### GET /v1/share
+
+Get information about a share identified by it's `id`.
+
+Request query parameters
+```
+'id'       => 'string',
+```
+
+Example response 200
+```json
+{
+  "_id": {
+    "$oid": "63bc6674c031c4c7f03ba2a5"
+  },
+  "user_id": {
+    "$oid": "63bc65afc031c4c7f03ba279"
+  },
+  "corresponding_id": {
+    "$oid": "63bc6605c031c4c7f03ba29a"
+  },
+  "type": "File",
+  "label": "share pixel to team",
+  "max_dl_count": 20,
+  "current_dl_count": 2,
+  "valid_until": null,
+  "creation_date": {
+    "$date": {
+      "$numberLong": "1673291380308"
+    }
+  }
+}
+```
+
+#### GET /v1/share/file
+
+Get information about a share identified by it's file `uuid`.
+
+Request query parameters
+```
+'uuid'       => 'string',
+```
+
+Example response 200
+```json
+[
+  {
+    "_id": {
+      "$oid": "63bc6674c031c4c7f03ba2a5"
+    },
+    "user_id": {
+      "$oid": "63bc65afc031c4c7f03ba279"
+    },
+    "corresponding_id": {
+      "$oid": "63bc6605c031c4c7f03ba29a"
+    },
+    "type": "File",
+    "label": "share pixel to team",
+    "max_dl_count": 20,
+    "current_dl_count": 2,
+    "valid_until": null,
+    "creation_date": {
+      "$date": {
+        "$numberLong": "1673291380308"
+      }
+    }
+  }
+]
+```
+
+#### GET /v1/share/download
+
+Download a share identified by it's `id`.
+
+Request query parameters
+```
+'id'       => 'string',
+```
+
+Response 200 (file stream)
+
+#### DELETE /v1/share
+
+Delete a share identified by it's `id`.
+
+Request query parameters
+```
+'id'       => 'string',
+```
+
+Response 200 (empty)
+```
+```
+
+#### POST /v1/share/file
+
+Share an already existing file identified by it's `uuid`.
+
+If one or both limitations (max_dl_count, valid_until) triggers, the share download is denied, but not deleted automatically.
+
+If `valid_until` should be used, it requires a timestamp (with milliseconds, e.g. 1670746365638).
+
+Request
+```
+'uuid'          => 'required|string',
+'label'         => 'required|string',
+'max_dl_count'  => 'u32 || null',
+'valid_until'   => 'i64 || null',
+```
+
+Example response 200
+```json
+{
+  "$oid": "63bc6a1051c44ecb9845939a"
+}
+```
+
