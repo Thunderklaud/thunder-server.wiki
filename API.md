@@ -242,6 +242,19 @@ Example response 200
 }
 ```
 
+#### GET /v1/data/download/directory
+
+Set the directory id as `id` request query param to get a direct file download stream with all child elements packed as archive.
+The default archive type `tar` can be changed using the `archive` query parameter with a value out of (`tar`,`tar.gz`,`zip`).
+
+Request query parameters
+```
+'id'         => 'string',
+'archive'    => 'string || null'
+```
+
+Response 200 (file stream)
+
 ### file
 
 #### PUT /v1/data/file
@@ -319,10 +332,12 @@ Response 200 (empty)
 #### GET /v1/data/download/file
 
 Set the file uuid as `uuid` request query param to get a direct file download stream.
+It can optionally be packed as archive (`tar`,`tar.gz`,`zip`).
 
 Request query parameters
 ```
 'uuid'       => 'string',
+'archive'    => 'string || null'
 ```
 
 Response 200 (file stream)
@@ -365,7 +380,7 @@ Example response 200
 
 #### GET /v1/share/file
 
-Get information about a share identified by it's file `uuid`.
+Get information about all shares for a file by it's `uuid`.
 
 Request query parameters
 ```
@@ -399,13 +414,53 @@ Example response 200
 ]
 ```
 
-#### GET /v1/share/download
+#### GET /v1/share/directory
 
-Download a share identified by it's `id`.
+Get information about all shares for a directory by it's `id`.
 
 Request query parameters
 ```
 'id'       => 'string',
+```
+
+Example response 200
+```json
+[
+  {
+    "_id": {
+      "$oid": "63bc6674c031c4c7f03ba2a5"
+    },
+    "user_id": {
+      "$oid": "63bc65afc031c4c7f03ba279"
+    },
+    "corresponding_id": {
+      "$oid": "63bc6605c031c4c7f03ba29a"
+    },
+    "type": "Directory",
+    "label": "share document dir to team",
+    "max_dl_count": 20,
+    "current_dl_count": 2,
+    "valid_until": null,
+    "creation_date": {
+      "$date": {
+        "$numberLong": "1673291380308"
+      }
+    }
+  }
+]
+```
+
+#### GET /v1/share/download
+
+Download a share identified by it's `id`.
+If the download should be packed as an archive, add `archive` to the request and use one of these as value: (`tar`,`tar.gz`,`zip`).
+The default archive type is `tar`.
+Directory shares will always be packed as an archive for download.
+
+Request query parameters
+```
+'id'       => 'string',
+'archive'  => 'string || null'
 ```
 
 Response 200 (file stream)
@@ -434,6 +489,29 @@ If `valid_until` should be used, it requires a timestamp (with milliseconds, e.g
 Request
 ```
 'uuid'          => 'required|string',
+'label'         => 'required|string',
+'max_dl_count'  => 'u32 || null',
+'valid_until'   => 'i64 || null',
+```
+
+Example response 200
+```json
+{
+  "$oid": "63bc6a1051c44ecb9845939a"
+}
+```
+
+#### POST /v1/share/directory
+
+Share an already existing directory identified by it's `id`.
+
+If one or both limitations (max_dl_count, valid_until) triggers, the share download is denied, but not deleted automatically.
+
+If `valid_until` should be used, it requires a timestamp (with milliseconds, e.g. 1670746365638).
+
+Request
+```
+'id'            => 'required|string',
 'label'         => 'required|string',
 'max_dl_count'  => 'u32 || null',
 'valid_until'   => 'i64 || null',
