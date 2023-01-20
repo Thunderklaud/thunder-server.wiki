@@ -1,3 +1,6 @@
+The server can be run with some limited configurations options on cli.
+- Run the server executable with `--help` to get more cli command options
+
 # Configuration options
 
 | Environment | Configuration file | Production default | Description |
